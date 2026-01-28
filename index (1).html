@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional MCQ Audit & Quiz Maker - Strict exam-level standards for SSC, Banking, CAT, UPSC preparation">
+    <meta name="keywords" content="MCQ audit, quiz maker, exam preparation, SSC, Banking, CAT, UPSC">
+    <meta name="author" content="MCQ Audit Platform">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="MCQ Audit & Quiz Maker">
+    <meta property="og:description" content="Create and audit MCQs with professional exam standards">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630/1e40af/ffffff?text=MCQ+Audit+%26+Quiz+Maker">
+    
+    <title>MCQ Audit & Quiz Maker - Professional Exam Standards</title>
+    
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e40af;
+            --primary-dark: #1e3a8a;
+            --secondary: #059669;
+            --error: #dc2626;
+            --warning: #f59e0b;
+            --bg: #fafafa;
+            --surface: #ffffff;
+            --text: #1f2937;
+            --text-light: #6b7280;
+            --border: #e5e7eb;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .serif-font {
+            font-family: 'IBM Plex Serif', serif;
+        }
+
+        .mono-font {
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        /* Professional Card Style */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+        }
+
+        .card-elevated {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .animate-slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .animate-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        /* Upload Zone */
+        .upload-zone {
+            border: 2px dashed var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--primary);
+            background: rgba(30, 64, 175, 0.02);
+        }
+
+        .upload-zone.dragover {
+            border-color: var(--primary);
+            background: rgba(30, 64, 175, 0.05);
+            transform: scale(1.02);
+        }
+
+        /* Button Styles */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-success {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #047857;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Badge Styles */
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            height: 4px;
+            background: var(--border);
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        /* Audit Result Styles */
+        .audit-item {
+            border-left: 4px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .audit-item.correct {
+            border-left-color: var(--secondary);
+            background: rgba(5, 150, 105, 0.02);
+        }
+
+        .audit-item.wrong {
+            border-left-color: var(--error);
+            background: rgba(220, 38, 38, 0.02);
+        }
+
+        .audit-item:hover {
+            transform: translateX(4px);
+        }
+
+        /* Quiz Option Styles */
+        .quiz-option {
+            border: 2px solid var(--border);
+            transition: all 0.2s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .quiz-option:hover:not(.disabled) {
+            border-color: var(--primary);
+            background: rgba(30, 64, 175, 0.02);
+        }
+
+        .quiz-option.selected {
+            border-color: var(--primary);
+            background: rgba(30, 64, 175, 0.05);
+        }
+
+        .quiz-option.correct {
+            border-color: var(--secondary);
+            background: rgba(5, 150, 105, 0.1);
+        }
+
+        .quiz-option.wrong {
+            border-color: var(--error);
+            background: rgba(220, 38, 38, 0.1);
+        }
+
+        .quiz-option.disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Tab Styles */
+        .tab {
+            padding: 0.75rem 1.5rem;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .tab:hover {
+            color: var(--primary);
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Info box */
+        .info-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Download button */
+        .btn-download {
+            background: #8b5cf6;
+            color: white;
+        }
+
+        .btn-download:hover {
+            background: #7c3aed;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        // Main App Component
+        function MCQAuditApp() {
+            const [stage, setStage] = useState('upload');
+            const [uploadedFile, setUploadedFile] = useState(null);
+            const [pastedText, setPastedText] = useState('');
+            const [parsedQuestions, setParsedQuestions] = useState([]);
+            const [auditResults, setAuditResults] = useState([]);
+            const [currentTab, setCurrentTab] = useState('upload');
+            const [quizStarted, setQuizStarted] = useState(false);
+            const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+            const [selectedAnswer, setSelectedAnswer] = useState(null);
+            const [answers, setAnswers] = useState([]);
+            const [showFeedback, setShowFeedback] = useState(false);
+
+            // Handle file upload
+            const handleFileUpload = (file) => {
+                if (file && file.type === 'application/pdf') {
+                    setUploadedFile(file);
+                    alert('PDF uploaded! For demo purposes, please use "Paste Text" to input questions.\n\nFull PDF parsing will be available in the next update.');
+                } else {
+                    alert('Please upload a valid PDF file.');
+                }
+            };
+
+            // Parse pasted text into questions
+            const parseQuestions = () => {
+                if (!pastedText.trim()) {
+                    alert('Please paste some text first!');
+                    return;
+                }
+
+                const lines = pastedText.trim().split('\n');
+                const questions = [];
+
+                lines.forEach((line, idx) => {
+                    const parts = line.split('\t').map(p => p.trim());
+                    if (parts.length >= 6) {
+                        questions.push({
+                            id: idx + 1,
+                            question: parts[0],
+                            options: [parts[1], parts[2], parts[3], parts[4]],
+                            correct: parseInt(parts[5]) || 0,
+                            original: line
+                        });
+                    }
+                });
+
+                if (questions.length === 0) {
+                    alert('No valid questions found.\n\nExpected format:\nQuestion<TAB>Opt1<TAB>Opt2<TAB>Opt3<TAB>Opt4<TAB>CorrectIndex\n\nExample:\nWhat is 2+2?<TAB>3<TAB>4<TAB>5<TAB>6<TAB>1');
+                    return;
+                }
+
+                setParsedQuestions(questions);
+                performAudit(questions);
+                setStage('audit');
+                setCurrentTab('audit');
+            };
+
+            // Perform strict audit on questions
+            const performAudit = (questions) => {
+                const results = questions.map((q, idx) => {
+                    const issues = [];
+                    let status = 'correct';
+
+                    // Check for vague language
+                    const vagueTerms = ['depending on', 'literal meaning', 'context dependent', ' or ', 'can be', 'may be'];
+                    q.options.forEach((opt, i) => {
+                        vagueTerms.forEach(term => {
+                            if (opt.toLowerCase().includes(term)) {
+                                issues.push(`Option ${i + 1} contains vague language: "${term}"`);
+                                status = 'wrong';
+                            }
+                        });
+                    });
+
+                    // Check for duplicate meanings
+                    const optionTexts = q.options.map(o => o.toLowerCase().trim());
+                    const uniqueOptions = new Set(optionTexts);
+                    if (uniqueOptions.size < optionTexts.length) {
+                        issues.push('Duplicate or very similar options detected');
+                        status = 'wrong';
+                    }
+
+                    // Check question clarity
+                    if (q.question.length < 10) {
+                        issues.push('Question too short or unclear');
+                        status = 'wrong';
+                    }
+
+                    // Check if correct answer makes sense
+                    if (q.correct < 0 || q.correct > 3) {
+                        issues.push('Invalid correct answer index (must be 0-3)');
+                        status = 'wrong';
+                    }
+
+                    // Check for empty options
+                    if (q.options.some(opt => !opt || opt.trim().length === 0)) {
+                        issues.push('One or more options are empty');
+                        status = 'wrong';
+                    }
+
+                    // Check for overly long options (likely merged concepts)
+                    q.options.forEach((opt, i) => {
+                        if (opt.length > 150) {
+                            issues.push(`Option ${i + 1} is too long (possible merged concepts)`);
+                            status = 'wrong';
+                        }
+                    });
+
+                    return {
+                        questionId: q.id,
+                        status: status,
+                        issues: issues,
+                        recommendation: status === 'wrong' ? 'Needs correction' : 'Exam-ready'
+                    };
+                });
+
+                setAuditResults(results);
+            };
+
+            // Start quiz with audited questions
+            const startQuiz = () => {
+                const validQuestions = parsedQuestions.filter((q, idx) => 
+                    auditResults[idx].status === 'correct'
+                );
+
+                if (validQuestions.length === 0) {
+                    alert('No valid questions to create quiz. Please correct the errors first.');
+                    return;
+                }
+
+                setParsedQuestions(validQuestions);
+                setQuizStarted(true);
+                setStage('quiz');
+                setCurrentTab('quiz');
+                setCurrentQuestionIndex(0);
+                setAnswers([]);
+            };
+
+            // Handle answer selection
+            const handleAnswerSelect = (optionIndex) => {
+                if (showFeedback) return;
+
+                setSelectedAnswer(optionIndex);
+                setShowFeedback(true);
+
+                const isCorrect = optionIndex === parsedQuestions[currentQuestionIndex].correct;
+                setAnswers([...answers, { questionIndex: currentQuestionIndex, selected: optionIndex, isCorrect }]);
+
+                setTimeout(() => {
+                    if (currentQuestionIndex < parsedQuestions.length - 1) {
+                        nextQuestion();
+                    } else {
+                        finishQuiz();
+                    }
+                }, 2000);
+            };
+
+            // Next question
+            const nextQuestion = () => {
+                setCurrentQuestionIndex(currentQuestionIndex + 1);
+                setSelectedAnswer(null);
+                setShowFeedback(false);
+            };
+
+            // Finish quiz
+            const finishQuiz = () => {
+                setStage('results');
+                setCurrentTab('results');
+            };
+
+            // Calculate results
+            const calculateResults = () => {
+                const correctAnswers = answers.filter(a => a.isCorrect).length + 
+                    (selectedAnswer === parsedQuestions[currentQuestionIndex]?.correct ? 1 : 0);
+                const total = parsedQuestions.length;
+                const percentage = Math.round((correctAnswers / total) * 100);
+                return { correctAnswers, total, percentage };
+            };
+
+            // Download audit report
+            const downloadAuditReport = () => {
+                let report = "MCQ AUDIT REPORT\n";
+                report += "================\n\n";
+                report += `Total Questions: ${parsedQuestions.length}\n`;
+                report += `Valid Questions: ${auditResults.filter(r => r.status === 'correct').length}\n`;
+                report += `Invalid Questions: ${auditResults.filter(r => r.status === 'wrong').length}\n\n`;
+                report += "DETAILED RESULTS:\n";
+                report += "=================\n\n";
+
+                parsedQuestions.forEach((q, idx) => {
+                    const audit = auditResults[idx];
+                    report += `Question ${idx + 1}: ${audit.status === 'correct' ? '✅ CORRECT' : '❌ WRONG'}\n`;
+                    report += `Q: ${q.question}\n`;
+                    q.options.forEach((opt, i) => {
+                        report += `${String.fromCharCode(65 + i)}. ${opt}${i === q.correct ? ' ✓' : ''}\n`;
+                    });
+                    if (audit.issues.length > 0) {
+                        report += `Issues:\n`;
+                        audit.issues.forEach(issue => {
+                            report += `  - ${issue}\n`;
+                        });
+                    }
+                    report += "\n";
+                });
+
+                const blob = new Blob([report], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'mcq-audit-report.txt';
+                a.click();
+                URL.revokeObjectURL(url);
+            };
+
+            // Reset app
+            const reset = () => {
+                setStage('upload');
+                setCurrentTab('upload');
+                setUploadedFile(null);
+                setPastedText('');
+                setParsedQuestions([]);
+                setAuditResults([]);
+                setQuizStarted(false);
+                setCurrentQuestionIndex(0);
+                setSelectedAnswer(null);
+                setAnswers([]);
+                setShowFeedback(false);
+            };
+
+            return (
+                <div className="min-h-screen pb-20">
+                    {/* Header */}
+                    <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
+                        <div className="max-w-7xl mx-auto px-4 py-6">
+                            <div className="flex items-center justify-between">
+                                <div>
+                                    <h1 className="serif-font text-3xl font-bold text-gray-900">
+                                        MCQ Audit & Quiz Maker
+                                    </h1>
+                                    <p className="text-sm text-gray-600 mt-1">
+                                        Professional exam-level standards • SSC • Banking • CAT • UPSC
+                                    </p>
+                                </div>
+                                {stage !== 'upload' && (
+                                    <button onClick={reset} className="btn btn-outline">
+                                        ← Start New
+                                    </button>
+                                )}
+                            </div>
+
+                            {/* Tabs */}
+                            {stage !== 'upload' && (
+                                <div className="flex gap-4 mt-6 border-b border-gray-200">
+                                    <div className={`tab ${currentTab === 'audit' ? 'active' : ''}`} onClick={() => setCurrentTab('audit')}>
+                                        📋 Audit Report
+                                    </div>
+                                    <div className={`tab ${currentTab === 'quiz' ? 'active' : ''}`} onClick={() => setCurrentTab('quiz')}>
+                                        🎯 Take Quiz
+                                    </div>
+                                    {stage === 'results' && (
+                                        <div className={`tab ${currentTab === 'results' ? 'active' : ''}`} onClick={() => setCurrentTab('results')}>
+                                            📊 Results
+                                        </div>
+                                    )}
+                                </div>
+                            )}
+                        </div>
+                    </header>
+
+                    {/* Main Content */}
+                    <main className="max-w-7xl mx-auto px-4 py-8">
+                        {stage === 'upload' && (
+                            <div className="animate-fade-up">
+                                <UploadSection 
+                                    onFileUpload={handleFileUpload}
+                                    pastedText={pastedText}
+                                    setPastedText={setPastedText}
+                                    parseQuestions={parseQuestions}
+                                />
+                            </div>
+                        )}
+
+                        {stage === 'audit' && currentTab === 'audit' && (
+                            <div className="animate-fade-up">
+                                <AuditReport 
+                                    questions={parsedQuestions}
+                                    auditResults={auditResults}
+                                    startQuiz={startQuiz}
+                                    downloadReport={downloadAuditReport}
+                                />
+                            </div>
+                        )}
+
+                        {stage === 'quiz' && currentTab === 'quiz' && (
+                            <div className="animate-fade-up">
+                                <QuizSection 
+                                    questions={parsedQuestions}
+                                    currentQuestionIndex={currentQuestionIndex}
+                                    selectedAnswer={selectedAnswer}
+                                    showFeedback={showFeedback}
+                                    handleAnswerSelect={handleAnswerSelect}
+                                />
+                            </div>
+                        )}
+
+                        {stage === 'results' && currentTab === 'results' && (
+                            <div className="animate-fade-up">
+                                <ResultsSection 
+                                    results={calculateResults()}
+                                    reset={reset}
+                                />
+                            </div>
+                        )}
+                    </main>
+
+                    {/* Footer */}
+                    <footer className="bg-white border-t border-gray-200 mt-20">
+                        <div className="max-w-7xl mx-auto px-4 py-6 text-center text-sm text-gray-600">
+                            <p>© 2025 MCQ Audit Platform • Built with ❤️ for exam preparation</p>
+                        </div>
+                    </footer>
+                </div>
+            );
+        }
+
+        // Upload Section Component
+        function UploadSection({ onFileUpload, pastedText, setPastedText, parseQuestions }) {
+            const [dragOver, setDragOver] = useState(false);
+            const fileInputRef = useRef(null);
+
+            const handleDrop = (e) => {
+                e.preventDefault();
+                setDragOver(false);
+                const file = e.dataTransfer.files[0];
+                onFileUpload(file);
+            };
+
+            const loadSampleData = () => {
+                const sample = `What is the capital of France?	London	Paris	Berlin	Rome	1
+Choose the correct meaning of 'run into'	to chase	to meet unexpectedly	to escape	to avoid	1
+What is 2 + 2?	3	4	5	6	1`;
+                setPastedText(sample);
+            };
+
+            return (
+                <div className="max-w-4xl mx-auto space-y-8">
+                    <div className="text-center mb-12">
+                        <h2 className="serif-font text-4xl font-bold mb-3">Upload Your MCQ Set</h2>
+                        <p className="text-gray-600 text-lg">We'll audit every question with strict exam standards</p>
+                    </div>
+
+                    {/* Sample Data Button */}
+                    <div className="text-center">
+                        <button onClick={loadSampleData} className="btn btn-primary">
+                            📝 Load Sample Questions (Try it!)
+                        </button>
+                    </div>
+
+                    {/* PDF Upload */}
+                    <div className="card rounded-lg p-8">
+                        <h3 className="font-bold text-xl mb-4 flex items-center gap-2">
+                            <span>📄</span> Upload PDF
+                        </h3>
+                        <div
+                            className={`upload-zone rounded-lg p-12 text-center cursor-pointer ${dragOver ? 'dragover' : ''}`}
+                            onDrop={handleDrop}
+                            onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+                            onDragLeave={() => setDragOver(false)}
+                            onClick={() => fileInputRef.current?.click()}
+                        >
+                            <input
+                                type="file"
+                                ref={fileInputRef}
+                                accept=".pdf"
+                                onChange={(e) => onFileUpload(e.target.files[0])}
+                                className="hidden"
+                            />
+                            <div className="text-6xl mb-4">📤</div>
+                            <p className="text-lg font-semibold mb-2">Drop your PDF here or click to browse</p>
+                            <p className="text-sm text-gray-500">Supported format: PDF</p>
+                        </div>
+                        <div className="info-box mt-4">
+                            <p className="text-sm">ℹ️ PDF parsing is in development. For now, please use "Paste Text" option below.</p>
+                        </div>
+                    </div>
+
+                    <div className="text-center text-gray-400 font-semibold">OR</div>
+
+                    {/* Paste Text */}
+                    <div className="card rounded-lg p-8">
+                        <h3 className="font-bold text-xl mb-4 flex items-center gap-2">
+                            <span>📝</span> Paste Text
+                        </h3>
+                        <p className="text-sm text-gray-600 mb-4 mono-font bg-gray-50 p-3 rounded border border-gray-200">
+                            <strong>Format:</strong> Question &lt;TAB&gt; Option1 &lt;TAB&gt; Option2 &lt;TAB&gt; Option3 &lt;TAB&gt; Option4 &lt;TAB&gt; CorrectIndex<br/>
+                            <strong>Example:</strong> What is 2+2? &lt;TAB&gt; 3 &lt;TAB&gt; 4 &lt;TAB&gt; 5 &lt;TAB&gt; 6 &lt;TAB&gt; 1
+                        </p>
+                        <textarea
+                            className="w-full h-64 p-4 border border-gray-300 rounded-lg mono-font text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            placeholder="Paste your questions here (one per line, tab-separated)...
+
+Example:
+What is the capital of France?	London	Paris	Berlin	Rome	1
+Choose the meaning of 'run into'	chase	meet unexpectedly	escape	avoid	1"
+                            value={pastedText}
+                            onChange={(e) => setPastedText(e.target.value)}
+                        />
+                        <div className="mt-4 flex justify-end gap-3">
+                            <button onClick={() => setPastedText('')} className="btn btn-outline">
+                                Clear
+                            </button>
+                            <button onClick={parseQuestions} className="btn btn-primary">
+                                Audit Questions →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Audit Report Component
+        function AuditReport({ questions, auditResults, startQuiz, downloadReport }) {
+            const correctCount = auditResults.filter(r => r.status === 'correct').length;
+            const wrongCount = auditResults.filter(r => r.status === 'wrong').length;
+
+            return (
+                <div className="space-y-8">
+                    {/* Summary */}
+                    <div className="card rounded-lg p-8 card-elevated">
+                        <h2 className="serif-font text-3xl font-bold mb-6">Audit Summary</h2>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div className="text-center p-6 bg-gray-50 rounded-lg">
+                                <div className="text-4xl font-bold text-gray-900">{questions.length}</div>
+                                <div className="text-sm text-gray-600 mt-2">Total Questions</div>
+                            </div>
+                            <div className="text-center p-6 bg-green-50 rounded-lg">
+                                <div className="text-4xl font-bold text-green-600">{correctCount}</div>
+                                <div className="text-sm text-gray-600 mt-2">✅ Exam-Ready</div>
+                            </div>
+                            <div className="text-center p-6 bg-red-50 rounded-lg">
+                                <div className="text-4xl font-bold text-red-600">{wrongCount}</div>
+                                <div className="text-sm text-gray-600 mt-2">❌ Need Correction</div>
+                            </div>
+                        </div>
+                        <div className="mt-8 flex justify-center gap-4">
+                            {correctCount > 0 && (
+                                <button onClick={startQuiz} className="btn btn-success">
+                                    Start Quiz with {correctCount} Valid Questions →
+                                </button>
+                            )}
+                            <button onClick={downloadReport} className="btn btn-download">
+                                📥 Download Report
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* Detailed Results */}
+                    <div className="card rounded-lg p-8">
+                        <h3 className="font-bold text-2xl mb-6">Detailed Audit Report</h3>
+                        <div className="space-y-4">
+                            {questions.map((q, idx) => {
+                                const audit = auditResults[idx];
+                                return (
+                                    <div key={idx} className={`audit-item p-6 rounded-lg ${audit.status}`}>
+                                        <div className="flex items-start justify-between mb-3">
+                                            <div className="flex-1">
+                                                <div className="flex items-center gap-3 mb-2">
+                                                    <span className="mono-font text-sm font-bold text-gray-500">Q{idx + 1}</span>
+                                                    <span className={`badge ${audit.status === 'correct' ? 'badge-success' : 'badge-error'}`}>
+                                                        {audit.status === 'correct' ? '✅ CORRECT' : '❌ WRONG'}
+                                                    </span>
+                                                </div>
+                                                <p className="font-semibold text-gray-900 mb-3">{q.question}</p>
+                                                <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+                                                    {q.options.map((opt, i) => (
+                                                        <div key={i} className={`p-2 rounded ${i === q.correct ? 'bg-blue-50 border border-blue-200' : 'bg-gray-50'}`}>
+                                                            <span className="font-semibold">{String.fromCharCode(65 + i)}.</span> {opt}
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        {audit.issues.length > 0 && (
+                                            <div className="mt-4 p-4 bg-red-50 rounded border border-red-200">
+                                                <p className="font-semibold text-red-800 mb-2">Issues Found:</p>
+                                                <ul className="text-sm text-red-700 space-y-1">
+                                                    {audit.issues.map((issue, i) => (
+                                                        <li key={i}>• {issue}</li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        )}
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        // Quiz Section Component
+        function QuizSection({ questions, currentQuestionIndex, selectedAnswer, showFeedback, handleAnswerSelect }) {
+            const currentQuestion = questions[currentQuestionIndex];
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+
+            return (
+                <div className="max-w-4xl mx-auto space-y-6">
+                    {/* Progress */}
+                    <div>
+                        <div className="flex justify-between items-center mb-2">
+                            <span className="text-sm font-semibold text-gray-600">
+                                Question {currentQuestionIndex + 1} of {questions.length}
+                            </span>
+                            <span className="text-sm font-semibold text-gray-600">{Math.round(progress)}%</span>
+                        </div>
+                        <div className="progress-bar">
+                            <div className="progress-fill" style={{ width: `${progress}%` }} />
+                        </div>
+                    </div>
+
+                    {/* Question Card */}
+                    <div className="card rounded-lg p-8 card-elevated">
+                        <div className="mb-8">
+                            <span className="mono-font text-sm font-bold text-gray-500 bg-gray-100 px-3 py-1 rounded">
+                                Q{currentQuestionIndex + 1}
+                            </span>
+                            <h2 className="serif-font text-2xl font-bold text-gray-900 mt-4 leading-relaxed">
+                                {currentQuestion.question}
+                            </h2>
+                        </div>
+
+                        {/* Options */}
+                        <div className="space-y-3">
+                            {currentQuestion.options.map((option, idx) => {
+                                const isCorrect = idx === currentQuestion.correct;
+                                const isSelected = selectedAnswer === idx;
+                                const showCorrect = showFeedback && isCorrect;
+                                const showWrong = showFeedback && isSelected && !isCorrect;
+
+                                return (
+                                    <button
+                                        key={idx}
+                                        onClick={() => handleAnswerSelect(idx)}
+                                        disabled={showFeedback}
+                                        className={`quiz-option w-full text-left p-4 rounded-lg ${
+                                            showCorrect ? 'correct' :
+                                            showWrong ? 'wrong' :
+                                            isSelected ? 'selected' :
+                                            showFeedback ? 'disabled' : ''
+                                        }`}
+                                    >
+                                        <div className="flex items-center gap-4">
+                                            <span className="flex-shrink-0 w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center font-bold text-sm">
+                                                {String.fromCharCode(65 + idx)}
+                                            </span>
+                                            <span className="flex-1">{option}</span>
+                                            {showCorrect && <span className="text-green-600 font-bold text-xl">✓</span>}
+                                            {showWrong && <span className="text-red-600 font-bold text-xl">✗</span>}
+                                        </div>
+                                    </button>
+                                );
+                            })}
+                        </div>
+
+                        {/* Feedback */}
+                        {showFeedback && (
+                            <div className={`mt-6 p-5 rounded-lg border-2 ${
+                                selectedAnswer === currentQuestion.correct
+                                    ? 'bg-green-50 border-green-200'
+                                    : 'bg-red-50 border-red-200'
+                            }`}>
+                                {selectedAnswer === currentQuestion.correct ? (
+                                    <div>
+                                        <p className="font-bold text-green-800 mb-1">✅ Correct!</p>
+                                        <p className="text-green-700 text-sm">Moving to next question...</p>
+                                    </div>
+                                ) : (
+                                    <div>
+                                        <p className="font-bold text-red-800 mb-1">❌ Incorrect</p>
+                                        <p className="text-red-700 text-sm">
+                                            Correct answer: <span className="font-bold">{currentQuestion.options[currentQuestion.correct]}</span>
+                                        </p>
+                                    </div>
+                                )}
+                            </div>
+                        )}
+                    </div>
+                </div>
+            );
+        }
+
+        // Results Section Component
+        function ResultsSection({ results, reset }) {
+            const { correctAnswers, total, percentage } = results;
+
+            return (
+                <div className="max-w-3xl mx-auto">
+                    <div className="card rounded-lg p-12 card-elevated text-center">
+                        <div className="mb-8">
+                            <div className="inline-block p-6 bg-blue-50 rounded-full mb-6">
+                                <span className="text-6xl">🎓</span>
+                            </div>
+                            <h2 className="serif-font text-4xl font-bold mb-4">Quiz Complete!</h2>
+                        </div>
+
+                        <div className="mb-10">
+                            <div className="text-7xl font-bold serif-font mb-4" style={{ color: percentage >= 70 ? '#059669' : percentage >= 50 ? '#f59e0b' : '#dc2626' }}>
+                                {percentage}%
+                            </div>
+                            <p className="text-xl text-gray-600 mb-2">
+                                {correctAnswers} out of {total} correct
+                            </p>
+                            <p className="text-lg font-semibold" style={{ color: percentage >= 70 ? '#059669' : percentage >= 50 ? '#f59e0b' : '#dc2626' }}>
+                                {percentage >= 90 ? '🌟 Outstanding Performance!' :
+                                 percentage >= 70 ? '✅ Good Job!' :
+                                 percentage >= 50 ? '👍 Fair Attempt' :
+                                 '📚 Keep Practicing!'}
+                            </p>
+                        </div>
+
+                        <div className="grid grid-cols-3 gap-4 mb-10">
+                            <div className="p-6 bg-green-50 rounded-lg border-2 border-green-200">
+                                <div className="text-3xl font-bold text-green-600">{correctAnswers}</div>
+                                <div className="text-sm text-gray-600 mt-1">Correct</div>
+                            </div>
+                            <div className="p-6 bg-red-50 rounded-lg border-2 border-red-200">
+                                <div className="text-3xl font-bold text-red-600">{total - correctAnswers}</div>
+                                <div className="text-sm text-gray-600 mt-1">Wrong</div>
+                            </div>
+                            <div className="p-6 bg-blue-50 rounded-lg border-2 border-blue-200">
+                                <div className="text-3xl font-bold text-blue-600">{total}</div>
+                                <div className="text-sm text-gray-600 mt-1">Total</div>
+                            </div>
+                        </div>
+
+                        <button onClick={reset} className="btn btn-primary">
+                            Create New Quiz
+                        </button>
+                    </div>
+                </div>
+            );
+        }
+
+        // Render the app
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<MCQAuditApp />);
+    </script>
+</body>
+</html>
